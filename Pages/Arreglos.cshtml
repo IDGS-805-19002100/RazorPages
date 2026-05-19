@@ -1,0 +1,56 @@
+﻿@page
+@model EjerciciosRazor.Pages.ArreglosModel
+@{
+    ViewData["Title"] = "Estadísticas de Arreglos";
+}
+
+<div class="container mt-4">
+    <h2 class="text-danger">Generador Estadístico de Arreglos</h2>
+    <form method="post" asp-page-handler="Generar" class="card p-4 shadow-sm bg-light text-center">
+        <p class="text-muted">Presiona el botón para generar de forma aleatoria un arreglo de 20 enteros (rango 0-100) y calcular sus métricas.</p>
+        <button type="submit" class="btn btn-danger btn-lg mx-auto px-5">🎲 Generar Arreglo Aleatorio</button>
+    </form>
+
+    @if (Model.Calculado)
+    {
+        <div class="card mt-4 p-4 shadow">
+            <h4>🔢 Arreglo Original Generado:</h4>
+            <p class="fs-5 p-2 bg-dark text-warning font-monospace rounded text-center">
+                @string.Join(", ", Model.ArregloOriginal)
+            </p>
+
+            <h4>📋 Arreglo Ordenado:</h4>
+            <p class="fs-5 p-2 bg-secondary text-white font-monospace rounded text-center">
+                @string.Join(", ", Model.ArregloOrdenado)
+            </p>
+            <hr />
+
+            <div class="row text-center mt-3">
+                <div class="col-md-3">
+                    <div class="card p-3 bg-light border-primary mb-2 shadow-sm">
+                        <h5>➕ Suma Total</h5>
+                        <h3 class="text-primary font-weight-bold">@Model.Suma</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 bg-light border-success mb-2 shadow-sm">
+                        <h5>📈 Promedio</h5>
+                        <h3 class="text-success font-weight-bold">@Model.Promedio.ToString("F2")</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 bg-light border-warning mb-2 shadow-sm">
+                        <h5>🎯 Moda</h5>
+                        <h3 class="text-warning font-weight-bold">@Model.Moda</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 bg-light border-danger mb-2 shadow-sm">
+                        <h5>⚖️ Mediana</h5>
+                        <h3 class="text-danger font-weight-bold">@Model.Mediana</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
